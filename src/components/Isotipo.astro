@@ -1,0 +1,29 @@
+---
+/**
+ * Isotipo Contable JS (vector, sin dependencias de fuentes).
+ * variante "oscuro" = para fondos navy · "claro" = para fondos blancos/grises.
+ */
+interface Props { variante?: 'claro' | 'oscuro'; alto?: number; titulo?: string; class?: string; }
+const { variante = 'claro', alto = 56, titulo, class: className } = Astro.props;
+const dark = variante === 'oscuro';
+const c = dark
+  ? { letra: '#FFFFFF', check: '#C0C0C0', flecha: '#FFFFFF', barras: ['#6B7C93', '#C0C0C0', '#FFFFFF'], corte: '#0B2D5B' }
+  : { letra: '#0B2D5B', check: '#6B7C93', flecha: '#0B2D5B', barras: ['#C0C0C0', '#6B7C93', '#0B2D5B'], corte: '#FFFFFF' };
+const J = 'M21.71 125.04Q15.98 125.04 11.29 123.06Q6.59 121.09 3.5 117.31L11.61 107.71Q13.73 110.4 15.95 111.78Q18.18 113.16 20.68 113.16Q27.26 113.16 27.26 105.52V83.01H9.11V71.5H41.97V104.66Q41.97 114.92 36.79 119.98Q31.61 125.04 21.71 125.04Z';
+const S = 'M63.66 125.04Q57.23 125.04 51.26 123.44Q45.3 121.85 41.56 119.31L46.44 108.32Q49.98 110.61 54.61 112.04Q59.23 113.47 63.77 113.47Q66.88 113.47 68.72 112.93Q70.57 112.4 71.43 111.43Q72.29 110.47 72.29 109.2Q72.29 107.42 70.67 106.38Q69.05 105.33 66.4 104.65Q63.76 103.98 60.59 103.3Q57.42 102.63 54.23 101.59Q51.03 100.55 48.39 98.86Q45.74 97.17 44.12 94.41Q42.5 91.64 42.5 87.44Q42.5 82.78 45.07 78.93Q47.65 75.08 52.82 72.77Q57.99 70.46 65.76 70.46Q70.88 70.46 75.87 71.61Q80.85 72.76 84.75 75.06L80.21 86.02Q76.45 84 72.78 83.02Q69.11 82.03 65.63 82.03Q62.57 82.03 60.7 82.67Q58.83 83.3 58 84.36Q57.18 85.41 57.18 86.7Q57.18 88.43 58.8 89.45Q60.42 90.47 63.07 91.11Q65.71 91.75 68.91 92.41Q72.1 93.07 75.27 94.09Q78.44 95.12 81.08 96.8Q83.73 98.48 85.35 101.22Q86.97 103.96 86.97 108.08Q86.97 112.67 84.39 116.52Q81.8 120.37 76.65 122.7Q71.49 125.04 63.66 125.04Z';
+const punta = '103.2,56.3 92.8,41.7 111,39.7';
+const ancho = Math.round((alto * 120) / 130);
+---
+<svg class={className} width={ancho} height={alto} viewBox="0 0 120 130"
+  role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'} focusable="false">
+  <rect x="52" y="50" width="10" height="22" fill={c.barras[0]} />
+  <rect x="66" y="38" width="10" height="34" fill={c.barras[1]} />
+  <rect x="80" y="22" width="10" height="50" fill={c.barras[2]} />
+  <path d={J} fill={c.letra} />
+  <path d={S} fill={c.letra} />
+  <polyline points="12,90 24,102 98.5,48.6" fill="none" stroke={c.corte} stroke-width="16" />
+  <polygon points={punta} fill={c.corte} stroke={c.corte} stroke-width="4" />
+  <polyline points="12,90 24,102 44.3,87.5" fill="none" stroke={c.check} stroke-width="9" />
+  <line x1="44.3" y1="87.5" x2="98.9" y2="48.3" stroke={c.flecha} stroke-width="9" />
+  <polygon points={punta} fill={c.flecha} />
+</svg>

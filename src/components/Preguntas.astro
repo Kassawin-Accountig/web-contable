@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { preguntas } from '../data/site';
+---
+<section id="preguntas" class="section section--white" aria-labelledby="faq-titulo">
+  <div class="container faq">
+    <div class="faq__head">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-titulo">Antes de escribirme</h2>
+    </div>
+    <div class="faq__list">
+      {preguntas.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.p}<Icon name="chevron" class="chev" /></summary>
+          <p>{q.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 56rem; }
+  .faq__head { display: grid; gap: 0.875rem; justify-items: center; text-align: center; margin-bottom: 2.5rem; }
+  .faq__list { display: grid; gap: 0.875rem; }
+  details { border: 1px solid var(--silver); border-radius: var(--radius); background: var(--gray); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 1.75rem; font-size: 1.3125rem; font-weight: 600; min-height: var(--tap); }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(.chev) { flex: none; transition: transform 0.2s; }
+  details[open] summary :global(.chev) { transform: rotate(180deg); }
+  details p { padding: 0 1.75rem 1.625rem; }
+  @media (max-width: 30rem) { summary { padding: 1.25rem; font-size: 1.1875rem; } details p { padding: 0 1.25rem 1.25rem; } }
+</style>

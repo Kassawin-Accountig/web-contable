@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../utils/url';
+---
+<Base title="Página no encontrada" noindex>
+  <main id="contenido" class="section">
+    <div class="container nf">
+      <h1>Esta página no existe</h1>
+      <p><a href={url('/')}>Volver al inicio</a></p>
+    </div>
+  </main>
+</Base>
+<style>.nf{max-width:40rem;display:grid;gap:1.25rem}</style>
