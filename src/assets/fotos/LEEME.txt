@@ -1,4 +1,0 @@
-Pon aquí tus fotos (JPG, PNG o WebP, idealmente 1200 px o más de ancho):
-  perfil.jpg   → foto profesional del inicio (vertical 4:5)
-  trabajo.jpg  → foto de "Sobre mí" (cuadrada)
-Astro las convierte solas a AVIF/WebP en varios tamaños.
